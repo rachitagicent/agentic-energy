@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -18,6 +19,7 @@ import {
   History,
   Settings,
 } from "lucide-react";
+import { Button } from "../components/ui/button";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -75,7 +77,7 @@ export default function Sidebar() {
       initial={{ x: -100, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="w-72 bg-[#0f111a] border-r border-gray-800 p-6 flex flex-col"
+      className="w-full h-full  border-r border-gray-800 p-6 flex flex-col"
     >
       {/* Logo */}
       <div className="flex items-center gap-3 mb-10">
@@ -83,7 +85,7 @@ export default function Sidebar() {
       </div>
 
       {/* Menu Links */}
-      <div className="flex flex-col gap-1 overflow-y-auto pr-1">
+      <div className="flex flex-col gap-1 pr-1 h-[76vh] overflow-auto">
         {menuItems.map((item, i) => {
           const isActive = pathname === item.href;
           const Icon = item.icon;
@@ -103,6 +105,13 @@ export default function Sidebar() {
           );
         })}
       </div>
+
+      <Button className="w-full justify-start space-x-3 px-6 py-6 h-auto text-white mt-4">
+        <User className="h-4 w-4" />
+        <span className="text-sm whitespace-normal leading-tight text-left flex-1">
+          testuser@testcompany.com
+        </span>
+      </Button>
     </motion.aside>
   );
 }
