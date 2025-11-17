@@ -6,14 +6,13 @@ import { motion } from "framer-motion";
 import { ArrowRight, Cpu, BarChart3, Map, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 
 export default function LandingPage() {
   return (
     <div className="relative min-h-screen bg-[#080a12] text-white overflow-hidden flex flex-col">
       {/* ===== Animated Gradient Background ===== */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-purple-900/30 via-blue-900/40 to-black blur-3xl"
+        className="absolute inset-0 bg-linear-to-r from-purple-900/30 via-blue-900/40 to-black blur-3xl"
         animate={{
           backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
         }}
@@ -58,15 +57,15 @@ export default function LandingPage() {
       </motion.header>
 
       {/* ===== Hero Section ===== */}
-      <main className="z-10 flex flex-col lg:flex-row items-center justify-between flex-1 px-8 md:px-16 py-20 gap-12">
+      <main className="z-10 flex flex-col lg:flex-row items-center justify-between flex-1 px-8 md:px-16 py-25 gap-12 h-[80vh]">
         <motion.div
           initial={{ x: -80, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 1 }}
-          className="flex-1"
+          className="flex-1 order-2 lg:order-1"
         >
           <motion.h2
-            className="text-5xl lg:text-6xl font-extrabold mb-6 leading-tight bg-gradient-to-r from-purple-400 via-pink-500 to-blue-500 bg-clip-text text-transparent"
+            className="text-4xl lg:text-6xl font-extrabold mb-6 leading-tight bg-linear-to-r from-purple-400 via-pink-500 to-blue-500 bg-clip-text text-transparent"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 1 }}
@@ -108,7 +107,7 @@ export default function LandingPage() {
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1 }}
-          className="flex-1 flex justify-center"
+          className="flex-1 flex justify-center order-1 lg:order-2"
         >
           <motion.div
             animate={{ rotate: [0, 5, -5, 0] }}
@@ -126,7 +125,7 @@ export default function LandingPage() {
         </motion.div>
       </main>
 
-      <Separator className="my-12 bg-gray-800" />
+      {/* <Separator className="my-12 bg-gray-800" /> */}
 
       {/* ===== Features Section ===== */}
       <section
@@ -228,7 +227,7 @@ export default function LandingPage() {
       {/* ===== CTA Section ===== */}
       <motion.section
         id="contact"
-        className="z-10 py-24 bg-gradient-to-r from-purple-900 via-pink-800 to-blue-900 text-center"
+        className="z-10 py-24 px-2 bg-linear-to-r from-purple-900 via-pink-800 to-blue-900 text-center"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 1 }}
